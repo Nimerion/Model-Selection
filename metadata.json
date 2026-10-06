@@ -1,0 +1,6 @@
+{
+  "name": "Enterprise LLM Workload Selection Matrix",
+  "description": "Architectural decision matrix for scoring and ranking enterprise LLM deployments across sovereignty, cost, latency, and workload categories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
