@@ -238,23 +238,23 @@ const MODELS: ModelSpec[] = [
     isOpenWeight: true,
     isProprietarySaaS: false,
     baseContextWindow: '128k tokens',
-    deploymentType: 'Sovereign On-Premises / Private VPC / NVIDIA NIM',
-    hostingFootprint: 'Dedicated ThinkSystem / NVIDIA HGX / NVIDIA NIM / vLLM Cluster',
+    deploymentType: 'Sovereign On-Premises / Private VPC / Kubernetes OCI',
+    hostingFootprint: 'Dedicated On-Premises GPU Cluster / Kubernetes + OCI Inference Containers (vLLM / TGI)',
     tokenCostRisk: 'Zero Token Risk (Fixed Hardware Amortization / 0 Marginal Cost)',
     bestFitUseCase: 'Enterprise Agentic Workflows, Sovereign Classified Reasoning, Custom Domain Fine-Tuning',
-    hardwareProfile: '8B: 1x L4/A10; 70B: 2-4x L40S/H100; 405B: 8x H100 SXM5 Node',
+    hardwareProfile: '8B: 1x 24GB GPU; 70B: 2–4x 48GB+ GPUs; 405B: 8x 80GB+ HBM Accelerators (High-Speed Interconnect)',
     licenseType: 'Meta Llama 3.1 Community License (Permissive Commercial up to 700M MAU)',
     privacyProfile: '100% Cryptographically Isolated; Zero external telemetry; Immune to third-party scraping',
     description: 'The premier open-weight foundation model family. From lightweight 8B microservices to frontier 405B intelligence, Llama empowers enterprises to own their weights and runtime.',
-    recommendedHardware: 'Lenovo ThinkSystem SR675 V3 with 8x NVIDIA H100 80GB SXM5 for 405B; Dual NVIDIA L40S for 70B.',
+    recommendedHardware: 'Multi-GPU Enterprise Rack Node (8x 80GB+ HBM accelerators with high-speed GPU interconnect) for 405B; 2U Enterprise Inference Server (2–4x 48GB+ Data Center GPUs) for 70B.',
     keyStrengths: [
       'Full weight ownership: Complete freedom to fine-tune on sensitive IP',
       'Zero per-token marginal OpEx on dedicated self-hosted clusters',
       'Flawless compliance for defense, intelligence, and banking air-gaps'
     ],
     operationalConsiderations: [
-      '405B parameter tier requires substantial cluster infrastructure (8x H100)',
-      'Requires in-house MLOps orchestration (vLLM, TensorRT-LLM, or NVIDIA NIM)'
+      '405B parameter tier requires high-density cluster infrastructure (8x 80GB+ HBM accelerators)',
+      'Requires in-house MLOps orchestration (Kubernetes with OCI inference containers such as vLLM or TGI)'
     ],
     workloadScores: {
       'Workplace Productivity': 80,
@@ -285,15 +285,15 @@ const MODELS: ModelSpec[] = [
     isOpenWeight: true,
     isProprietarySaaS: false,
     baseContextWindow: '32k – 128k tokens',
-    deploymentType: 'Sovereign On-Premises / Private VPC / NVIDIA NIM',
-    hostingFootprint: 'Dedicated On-Premises Hardware / NVIDIA NIM Containers / Private Cloud VPC',
+    deploymentType: 'Sovereign On-Premises / Private VPC / Kubernetes OCI',
+    hostingFootprint: 'Dedicated 2U On-Premises Inference Cluster / Kubernetes OCI Containers (vLLM / TGI) / Private VPC',
     tokenCostRisk: 'Zero Token Risk when self-hosted (or ultra-low dedicated tier)',
     bestFitUseCase: 'High-Volume Automation, Batch Processing, High-Throughput Microservices',
-    hardwareProfile: 'Mixtral 8x7B / 8x22B: 2x A10G or 2x L40S; Mistral 7B: 1x RTX 4090 or L4',
+    hardwareProfile: 'Mixtral 8x7B / 8x22B: 2–4x 48GB+ Data Center GPUs; Mistral 7B: 1x 24GB GPU',
     licenseType: 'Apache 2.0 / Mistral Open License (Fully Unrestricted)',
     privacyProfile: '100% Air-Gap Compatible; Native European GDPR sovereignty; Zero telemetry',
     description: 'Pioneer of production Mixture-of-Experts (MoE) architecture. Delivers frontier-tier inference performance while activating only a fraction of total weights per token, maximizing tokens/second/watt.',
-    recommendedHardware: 'Lenovo ThinkSystem SR650 V3 with 2x NVIDIA L40S 48GB GPUs.',
+    recommendedHardware: '2U Enterprise Inference Server (2x 48GB+ Data Center GPUs) with OpenAI-compatible containerized serving.',
     keyStrengths: [
       'Sparse Mixture-of-Experts architecture yields unmatched tokens/second throughput',
       'Apache 2.0 license grants unrestricted commercial modification & embedding',
@@ -333,14 +333,14 @@ const MODELS: ModelSpec[] = [
     isProprietarySaaS: false,
     baseContextWindow: '128k tokens',
     deploymentType: 'Edge Microservices / Local Workstations / Embedded',
-    hostingFootprint: 'Edge Workstations / Local Microservices / ThinkStation / On-Device Embedded',
+    hostingFootprint: 'Edge Workstations / Industrial Micro-PCs / Local Microservices / On-Device Embedded',
     tokenCostRisk: 'Zero Token Risk (Runs locally on existing endpoint compute)',
     bestFitUseCase: 'Edge/Local Microservice, On-Device Intelligence, Low-Power Automation',
-    hardwareProfile: 'Phi-3/4 Mini: Edge CPU, Apple Silicon, or single RTX 4060/L4 GPU (4GB-14GB vRAM)',
+    hardwareProfile: 'Phi-3/4 Mini: Edge CPU, integrated NPU, or single 12–16GB+ VRAM local GPU',
     licenseType: 'MIT License / Open Innovation Model',
     privacyProfile: '100% On-Device execution; Never emits network packets; Total localized security',
     description: 'State-of-the-art Small Language Model (SLM) trained on textbook-quality data. Rivals 70B parameter models in reasoning while running locally on edge hardware with sub-100ms latency.',
-    recommendedHardware: 'Lenovo ThinkStation P3 Tiny with NVIDIA RTX A2000 or edge industrial micro-PC.',
+    recommendedHardware: 'Compact Edge Workstation or Industrial Micro-PC (12–16GB+ VRAM GPU or local NPU).',
     keyStrengths: [
       'Extremely compact parameter footprint (3.8B - 14B) with heavyweight reasoning',
       'Deterministic sub-second latency even on standard consumer GPUs or edge NPUs',
@@ -598,7 +598,7 @@ ${qualifiedList}
 ### 5. Architectural Consequences & Trade-offs
 - **OpEx vs. CapEx:** ${isFixedInfra ? 'Predictable fixed hardware depreciation; eliminates runaway token billing risk.' : 'Variable pay-per-token API consumption model with minimal upfront hardware CapEx.'}
 - **Security & Data Ingress:** ${isAirGapped ? 'Zero data egress to external LLM providers. Zero third-party telemetry.' : 'Encrypted cloud transit under hyperscaler DPA and SOC 2 / ISO 27001 boundaries.'}
-- **Operational Footprint:** ${optimalModel?.isOpenWeight ? 'Requires dedicated Kubernetes (vLLM / Triton / NVIDIA NIM) node management.' : 'Zero local infrastructure maintenance; reliance on hyperscaler SLA.'}
+- **Operational Footprint:** ${optimalModel?.isOpenWeight ? 'Requires dedicated Kubernetes and OCI inference container (vLLM / TGI / OpenAI-compatible API) node management.' : 'Zero local infrastructure maintenance; reliance on hyperscaler SLA.'}
 `;
   };
 
@@ -870,7 +870,7 @@ ${qualifiedList}
               </div>
               <p className="text-[11px] text-slate-400">
                 {latency === 'Deterministic Sub-Second'
-                  ? 'Guaranteed p95 <250ms local GPU inference (vLLM / NIM).'
+                  ? 'Guaranteed p95 <250ms local GPU inference (vLLM / OCI containers).'
                   : 'Standard cloud API response times (p95 ~800ms - 2.5s).'}
               </p>
             </div>
@@ -929,7 +929,7 @@ ${qualifiedList}
                       Zero Token Marginal Spend
                     </div>
                     <p className="text-[11px] text-slate-300">
-                      Dedicated hardware (e.g., Lenovo ThinkSystem / NVIDIA NIM) converts variable per-token bills into flat, depreciable compute capital.
+                      Dedicated on-premises GPU infrastructure (e.g., containerized vLLM / TGI on enterprise rack nodes) converts variable per-token bills into flat, depreciable compute capital.
                     </p>
                   </div>
 
@@ -1250,7 +1250,7 @@ ${qualifiedList}
             </div>
             <h4 className="text-sm font-bold text-white">Air-Gapped Datacenter Reality</h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Hyperscaler SaaS models require continuous public internet round-trips for authorization, telemetry, and execution. When classified or proprietary data cannot cross organizational firewalls, only open-weight models (Llama 3.1, Mistral, Phi) deployable via local engines (vLLM, TensorRT-LLM) qualify.
+              Hyperscaler SaaS models require continuous public internet round-trips for authorization, telemetry, and execution. When classified or proprietary data cannot cross organizational firewalls, only open-weight models (Llama 3.1, Mistral, Phi) deployable via standard local serving runtimes (vLLM, TGI, OCI containers) qualify.
             </p>
           </div>
 
@@ -1274,7 +1274,7 @@ ${qualifiedList}
             </div>
             <h4 className="text-sm font-bold text-white">Hardware Matchmaking</h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Model parameters directly dictate hardware budget. Phi-3/4 runs on edge workstations or CPUs; Mistral MoE operates smoothly on dual L40S or A10Gs; while full Llama 3.1 405B requires an 8x H100 SXM5 node with NVLink to deliver enterprise conversational throughput.
+              Model parameters directly dictate hardware budget. Phi-3/4 runs on edge workstations, industrial micro-PCs, or local NPUs; Mistral MoE operates smoothly on 2U dual-GPU servers (2x 48GB+ VRAM); while full Llama 3.1 405B requires a multi-GPU rack node (8x 80GB+ HBM accelerators with high-speed interconnect) to deliver enterprise conversational throughput.
             </p>
           </div>
         </section>
